@@ -3,9 +3,9 @@
 ═══════════════════════════════════ */
 
 /* ─────────────────────────────────────────────────────
-   CONFIGURATION — mail.php endpoint (same server)
+   CONFIGURATION — FormSubmit AJAX endpoint
 ───────────────────────────────────────────────────── */
-var FORM_ENDPOINT = '/mail.php';
+var FORM_ENDPOINT = 'https://formsubmit.co/ajax/info@alhasani.iq';
 /* ───────────────────────────────────────────────────── */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -163,19 +163,22 @@ document.addEventListener('DOMContentLoaded', function () {
     var rawEmail   = document.getElementById('cEmail').value.trim();
     var rawMessage = document.getElementById('cMsg').value.trim();
 
-    /* Build FormData for mail.php */
-    var formData = new FormData();
-    formData.append('name',    rawName);
-    formData.append('email',   rawEmail);
-    formData.append('message', rawMessage);
+    /* Build JSON payload for FormSubmit AJAX */
+    var payload = JSON.stringify({
+      name:     rawName,
+      email:    rawEmail,
+      message:  rawMessage,
+      _subject: 'New Message — Al-Hasna Group Website'
+    });
 
     fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      body: formData
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body:    payload
     })
     .then(function(res) { return res.json(); })
     .then(function(data) {
-      if (data.success === true) {
+      if (data.success === 'true' || data.success === true) {
         _lastSubmit = Date.now();
         ['cName','cEmail','cMsg'].forEach(function(id) {
           var f = document.getElementById(id); if (f) f.value = '';
