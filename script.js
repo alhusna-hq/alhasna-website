@@ -5,7 +5,7 @@
 /* ─────────────────────────────────────────────────────
    CONFIGURATION — mail.php endpoint (same server)
 ───────────────────────────────────────────────────── */
-var FORM_ENDPOINT = '/mail.php';
+var FORM_ENDPOINT = '/.netlify/functions/contact';
 /* ───────────────────────────────────────────────────── */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -163,15 +163,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var rawEmail   = document.getElementById('cEmail').value.trim();
     var rawMessage = document.getElementById('cMsg').value.trim();
 
-    /* Build FormData for mail.php */
-    var formData = new FormData();
-    formData.append('name',    rawName);
-    formData.append('email',   rawEmail);
-    formData.append('message', rawMessage);
-
+    /* Build JSON body for Netlify function */
     fetch(FORM_ENDPOINT, {
       method: 'POST',
-      body: formData
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: rawName, email: rawEmail, message: rawMessage })
     })
     .then(function(res) { return res.json(); })
     .then(function(data) {
