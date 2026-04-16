@@ -161,13 +161,17 @@ document.addEventListener('DOMContentLoaded', function () {
     /* Collect raw values (validation already passed above) */
     var rawName    = document.getElementById('cName').value.trim();
     var rawEmail   = document.getElementById('cEmail').value.trim();
+    var rawPhone   = (document.getElementById('cPhone') || {value:''}).value.trim();
     var rawMessage = document.getElementById('cMsg').value.trim();
 
     /* Build FormData for mail.php */
     var formData = new FormData();
     formData.append('name',    rawName);
     formData.append('email',   rawEmail);
+    formData.append('phone',   rawPhone);
     formData.append('message', rawMessage);
+    /* Include honeypot so the PHP server-side check can fire */
+    formData.append('_honey',  (document.getElementById('_honey') || {value:''}).value);
 
     fetch(FORM_ENDPOINT, {
       method: 'POST',
