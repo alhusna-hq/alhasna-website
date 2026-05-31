@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Planner build output (Vite) — regenerate with `npm run build`
+dist/
+
+# Logs & misc
+npm-debug.log*
+*.log
+.DS_Store
+.vite/
+
+# Local env
+.env
+.env.local
