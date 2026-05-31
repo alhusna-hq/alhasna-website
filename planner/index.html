@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a1916" />
+  <title>Room Planner — Al-Hasani Home Center</title>
+  <meta name="description" content="Design your room with Al-Hasani Home Center furniture. Arrange, rotate and preview pieces in a realistic 3D interior." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/planner.css" />
+</head>
+<body>
+  <div id="planner-root" class="planner" data-view="3d">
+
+    <!-- ══════════════ TOP BAR ══════════════ -->
+    <header class="pl-topbar">
+      <div class="pl-topbar__brand">
+        <a class="pl-back" href="/" title="Back to Al-Hasna Group" aria-label="Back to site">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 6l-6 6 6 6"/></svg>
+        </a>
+        <img class="pl-logo" src="/brand/homecenter.png" alt="Al-Hasani Home Center" />
+        <div class="pl-titles">
+          <span class="pl-title">Room Planner</span>
+          <span class="pl-subtitle">Al-Hasani Home Center</span>
+        </div>
+      </div>
+
+      <div class="pl-topbar__center">
+        <label class="pl-field">
+          <span class="pl-field__label">Room</span>
+          <select id="roomType" class="pl-select">
+            <option value="living">Living Room</option>
+            <option value="bedroom">Bedroom</option>
+            <option value="dining">Dining Room</option>
+            <option value="office">Home Office</option>
+          </select>
+        </label>
+
+        <div class="pl-views" role="group" aria-label="Camera view">
+          <button class="pl-view is-active" data-view-btn="3d" title="Perspective view">3D</button>
+          <button class="pl-view" data-view-btn="top" title="Top-down view">Top</button>
+          <button class="pl-view" data-view-btn="front" title="Front view">Front</button>
+          <button class="pl-view" data-view-btn="side" title="Side view">Side</button>
+        </div>
+      </div>
+
+      <div class="pl-topbar__actions">
+        <button id="btnReset" class="pl-btn pl-btn--ghost" title="Reset camera">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/></svg>
+          <span>Recenter</span>
+        </button>
+        <button id="btnClear" class="pl-btn pl-btn--ghost" title="Clear the room">Clear</button>
+        <button id="btnSave" class="pl-btn pl-btn--ghost" title="Save layout to this browser">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h11l3 3v15H5zM8 3v5h7M8 14h8v7H8z"/></svg>
+          <span>Save</span>
+        </button>
+        <button id="btnExport" class="pl-btn pl-btn--solid" title="Download a snapshot">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M8 11l4 4 4-4M5 21h14"/></svg>
+          <span>Export</span>
+        </button>
+      </div>
+
+      <button id="btnMobileCatalog" class="pl-mobile-toggle" aria-label="Open catalog">Catalog</button>
+    </header>
+
+    <!-- ══════════════ BODY (3 columns) ══════════════ -->
+    <div class="pl-body">
+
+      <!-- LEFT: product catalog -->
+      <aside class="pl-catalog" id="catalogPanel" aria-label="Furniture catalog">
+        <div class="pl-catalog__head">
+          <h2 class="pl-h">Furniture</h2>
+          <span class="pl-count" id="catalogCount">0</span>
+        </div>
+        <div class="pl-search">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          <input id="searchInput" type="search" placeholder="Search furniture…" autocomplete="off" />
+        </div>
+        <div class="pl-cats" id="categoryChips"></div>
+        <div class="pl-products" id="productGrid"></div>
+      </aside>
+
+      <!-- CENTER: 3D room -->
+      <main class="pl-stage">
+        <div id="sceneHost" class="pl-scene"></div>
+
+        <div class="pl-stage__hint" id="stageHint">
+          <strong>Click a product</strong> to drop it into the room — then drag to position.
+        </div>
+
+        <div class="pl-zoom">
+          <button data-zoom="in" aria-label="Zoom in">+</button>
+          <button data-zoom="out" aria-label="Zoom out">−</button>
+        </div>
+
+        <div class="pl-loading" id="sceneLoading"><span class="pl-spin"></span></div>
+      </main>
+
+      <!-- RIGHT: inspector -->
+      <aside class="pl-inspector" id="inspectorPanel" aria-label="Item settings">
+        <div id="inspectorBody"><!-- filled by Inspector.ts --></div>
+      </aside>
+    </div>
+
+    <!-- ══════════════ BOTTOM: placed items strip ══════════════ -->
+    <footer class="pl-strip" id="placedStrip" aria-label="Items in this room">
+      <div class="pl-strip__label">In this room</div>
+      <div class="pl-strip__items" id="placedItems"></div>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
