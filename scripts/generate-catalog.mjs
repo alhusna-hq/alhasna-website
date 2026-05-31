@@ -185,7 +185,9 @@ function main() {
   for (const file of files) {
     const relFromPublic = relative(join(ROOT, 'public'), file).split(sep).join('/')
     const relFromFurniture = relative(FURNITURE_DIR, file).split(sep).join('/')
-    const webPath = '/' + relFromPublic
+    // URL-encode each path segment so filenames with spaces/parens (e.g. "furniture (1).jpeg")
+    // resolve correctly in <img> and the WebGL texture loader, in dev and production.
+    const webPath = '/' + relFromPublic.split('/').map(encodeURIComponent).join('/')
 
     // Match overrides by furniture-relative path or by bare filename.
     const ov = metadata.items?.[relFromFurniture] || metadata.items?.[basename(file)] || {}
