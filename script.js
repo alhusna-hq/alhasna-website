@@ -544,7 +544,8 @@ document.addEventListener('DOMContentLoaded', function () {
       ],
       followName: 'Home Center',
       followHandle: '@alhasanihomecenter',
-      igUrl: 'https://www.instagram.com/alhasanihomecenter'
+      igUrl: 'https://www.instagram.com/alhasanihomecenter',
+      plannerUrl: 'planner.html'
     },
 
     inhouse: {
@@ -760,6 +761,13 @@ document.addEventListener('DOMContentLoaded', function () {
         e.preventDefault();
         window.open(d.igUrl, '_blank', 'noopener,noreferrer');
       });
+    }
+
+    /* Room Planner CTA — shown only for brands that define a plannerUrl (Home Center) */
+    var pBtn = document.getElementById('bovPlannerBtn');
+    if (pBtn) {
+      if (d.plannerUrl) { pBtn.hidden = false; pBtn.setAttribute('href', d.plannerUrl); }
+      else { pBtn.hidden = true; }
     }
 
     /* Colophon */

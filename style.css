@@ -2959,6 +2959,12 @@ a { text-decoration: none; color: inherit; }
 .bov-follow-btn:hover .bov-follow-btn-text { letter-spacing: 0.34em; }
 .bov-follow-btn:hover .bov-follow-btn-arrow { width: 64px; }
 
+/* Stack the follow CTAs and add the Home Center–branded Room Planner button */
+.bov-follow-right { display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }
+.bov-follow-btn--planner { background: #911831; }
+.bov-follow-btn--planner .bov-follow-btn-arrow { background: #f4f0e7; color: #911831; }
+.bov-follow-btn--planner:hover { background: #6f1124; }
+
 /* ══════════════════════════════════════════════
    COLOPHON
 ══════════════════════════════════════════════ */
